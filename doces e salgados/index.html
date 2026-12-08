@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confeitaria Artesanal — Doces & Salgados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-creme: #FFFBF5;
+      --bg-rose: #F7E9E3;
+      --bg-card: #FFFFFF;
+      --cacau: #3E2723;
+      --cacau-suave: #6D4C41;
+      --dourado: #C88A3B;
+      --dourado-hover: #B07428;
+      --borda: rgba(62, 39, 35, 0.12);
+      --sombra: 0 12px 32px rgba(62, 39, 35, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-creme);
+      color: var(--cacau);
+      line-height: 1.6;
+      padding-top: 105px;
+      padding-bottom: 90px;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* MENU FLUTUANTE */
+    .navbar-float {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 1240px);
+      background: rgba(255, 251, 245, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(62, 39, 35, 0.1);
+      z-index: 1000;
+      gap: 12px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--cacau);
+      cursor: pointer;
+    }
+
+    .logo-slot {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px dashed var(--dourado);
+      background: var(--bg-rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .logo-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .logo-slot span {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cacau-suave);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .brand-title strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .brand-title small {
+      font-size: 0.72rem;
+      color: var(--dourado);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cacau-suave);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--cacau);
+      color: #FFFBF5;
+    }
+
+    .owner-btn {
+      background: var(--bg-rose);
+      color: var(--cacau);
+      border: 1px solid var(--borda);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .owner-btn.logged {
+      background: #2E7D32;
+      color: #fff;
+      border-color: #2E7D32;
+    }
+
+    /* PÁGINAS */
+    .container {
+      width: min(92%, 1180px);
+      margin: 0 auto;
+    }
+
+    .page { display: none; animation: fadeIn 0.35s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header .tag {
+      display: inline-block;
+      background: var(--bg-rose);
+      color: var(--dourado);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-header h1, .section-header h2 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--cacau-suave);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* PÁGINA INICIAL - DESTAQUE DOCE E SALGADO */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borda);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-card:hover .hero-img-wrap img { transform: scale(1.04); }
+
+    .badge-type {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(62, 39, 35, 0.88);
+      color: #FFFBF5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-card-body h3 { font-size: 1.75rem; margin-bottom: 8px; }
+    .hero-card-body p { color: var(--cacau-suave); margin-bottom: 18px; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--dourado);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--dourado-hover); }
+
+    /* QUEM SOMOS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--bg-card);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borda);
+    }
+
+    .about-img {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 380px;
+    }
+
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about-text h2 { font-size: 2.3rem; margin-bottom: 14px; }
+    .about-text p { color: var(--cacau-suave); margin-bottom: 14px; }
+
+    /* CARDS GERAIS (RECEITAS, IMAGENS, VENDAS) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borda);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card-img {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .card-body p { font-size: 0.92rem; color: var(--cacau-suave); margin-bottom: 14px; }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--borda);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dourado);
+    }
+
+    /* ENDEREÇO */
+    .address-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      background: var(--bg-card);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borda);
+    }
+
+    .info-item { margin-bottom: 18px; }
+    .info-item strong { display: block; color: var(--dourado); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-item p { font-size: 1.05rem; }
+
+    /* MODO EDIÇÃO DO PROPRIETÁRIO */
+    body.owner-mode [data-editable] {
+      outline: 2px dashed var(--dourado);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+      background-color: rgba(200, 138, 59, 0.08);
+    }
+
+    .edit-img-btn {
+      display: none;
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(62, 39, 35, 0.94);
+      color: #fff;
+      border: 1px solid var(--dourado);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    body.owner-mode .edit-img-btn { display: inline-flex; align-items: center; gap: 5px; }
+
+    .owner-only { display: none; }
+    body.owner-mode .owner-only { display: inline-flex; }
+
+    .delete-card-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #C62828;
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 12;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* BARRA DE FERRAMENTAS DO PROPRIETÁRIO */
+    .owner-toolbar {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cacau);
+      color: #FFFBF5;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      z-index: 1500;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    body.owner-mode .owner-toolbar { display: flex; }
+
+    .toolbar-btn {
+      background: var(--dourado);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toolbar-btn.secondary { background: rgba(255,255,255,0.16); }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 18, 15, 0.65);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-creme);
+      padding: 28px;
+      border-radius: var(--radius);
+      width: min(100%, 460px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .modal-box h3 { font-size: 1.8rem; margin-bottom: 10px; }
+    .modal-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      margin: 12px 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .help-list {
+      list-style: none;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      color: var(--cacau-suave);
+    }
+
+    .help-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+
+    @media (max-width: 860px) {
+      body { padding-top: 150px; }
+      .navbar-float { border-radius: 22px; flex-direction: column; padding: 12px; }
+      .hero-grid, .about-grid, .address-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENU FLUTUANTE -->
+  <header class="navbar-float">
+    <div class="brand-area" onclick="showPage('inicio')">
+      <div class="logo-slot" id="logoContainer" title="Espaço para sua Logo">
+        <span id="logoPlaceholder">SUA<br>LOGO</span>
+        <img id="logoImg" src="" alt="Logo Confeitaria" style="display:none;">
+        <button class="edit-img-btn" style="padding:3px 6px; font-size:9px; bottom:2px; right:2px;" onclick="event.stopPropagation(); changeImage('logoImg', true)">Logo</button>
+      </div>
+      <div class="brand-title">
+        <strong data-editable>Atelier Doce & Sal</strong>
+        <small data-editable>Confeitaria Artesanal</small>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn active" data-page="inicio" onclick="showPage('inicio')">Início</button>
+      <button class="nav-btn" data-page="quem-somos" onclick="showPage('quem-somos')">Quem Somos</button>
+      <button class="nav-btn" data-page="receitas" onclick="showPage('receitas')">Receitas</button>
+      <button class="nav-btn" data-page="imagens" onclick="showPage('imagens')">Imagens</button>
+      <button class="nav-btn" data-page="vendas" onclick="showPage('vendas')">Vendas</button>
+      <button class="nav-btn" data-page="endereco" onclick="showPage('endereco')">Endereço</button>
+    </nav>
+
+    <button class="owner-btn" id="ownerToggleBtn" onclick="toggleOwnerAuth()">
+      🔒 Proprietário
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. PÁGINA INICIAL -->
+    <section id="inicio" class="page active">
+      <div class="section-header">
+        <span class="tag" data-editable>Feito à mão todos os dias</span>
+        <h1 data-editable>O equilíbrio perfeito entre o doce e o salgado</h1>
+        <p data-editable>Ingredientes selecionados, receitas de família e acabamento artesanal para tornar cada momento inesquecível.</p>
+      </div>
+
+      <div class="hero-grid">
+        <!-- DESTAQUE DOCE -->
+        <article class="hero-card">
+          <div class="hero-img-wrap">
+            <span class="badge-type">Doce Assinatura</span>
+            <img id="heroDoceImg" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Bolo artesanal de chocolate e frutas">
+            <button class="edit-img-btn" onclick="changeImage('heroDoceImg')">📷 Trocar Foto</button>
+          </div>
+          <div class="hero-card-body">
+            <div>
+              <h3 data-editable>Entremet de Chocolate Belga & Framboesa</h3>
+              <p data-editable>Camadas delicadas de mousse de cacau 70%, geleia artesanal de framboesas frescas e glaçagem espelhada.</p>
+            </div>
+            <button class="btn-primary" onclick="showPage('vendas')">Encomendar Doces</button>
+          </div>
+        </article>
+
+        <!-- DESTAQUE SALGADO -->
+        <article class="hero-card">
+          <div class="hero-img-wrap">
+            <span class="badge-type">Salgado Assinatura</span>
+            <img id="heroSalgadoImg" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=85" alt="Croissant folhado artesanal dourado">
+            <button class="edit-img-btn" onclick="changeImage('heroSalgadoImg')">📷 Trocar Foto</button>
+          </div>
+          <div class="hero-card-body">
+            <div>
+              <h3 data-editable>Croissant Folhado & Quiche Lorraine</h3>
+              <p data-editable>Massa folhada de fermentação natural com manteiga pura, crocância dourada por fora e recheio cremoso por dentro.</p>
+            </div>
+            <button class="btn-primary" onclick="showPage('vendas')">Encomendar Salgados</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. QUEM SOMOS -->
+    <section id="quem-somos" class="page">
+      <div class="section-header">
+        <span class="tag">Nossa História</span>
+        <h2 data-editable>Quem Somos</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-img">
+          <img id="aboutImg" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=85" alt="Confeiteira preparando massa artesanal">
+          <button class="edit-img-btn" onclick="changeImage('aboutImg')">📷 Trocar Foto</button>
+        </div>
+        <div class="about-text">
+          <h2 data-editable>Paixão pela confeitaria clássica e acolhedora</h2>
+          <p data-editable>Nascemos do desejo de resgatar o sabor verdadeiro da confeitaria feita sem pressa. Cada bolo, torta e salgado folhado sai do nosso forno preparado com manteiga de verdade, chocolate nobre e frutas frescas.</p>
+          <p data-editable>Atendemos encomendas personalizadas para festas, eventos corporativos e aquele café da tarde especial com quem você ama.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RECEITAS -->
+    <section id="receitas" class="page">
+      <div class="section-header">
+        <span class="tag">Caderno da Cozinha</span>
+        <h2 data-editable>Nossas Receitas</h2>
+        <p data-editable>Segredos e preparos especiais compartilhados pela nossa cozinha com você.</p>
+        <button class="btn-primary owner-only" style="margin-top:14px;" onclick="addRecipeCard()">+ Adicionar Nova Receita</button>
+      </div>
+
+      <div class="cards-grid" id="receitasGrid">
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img">
+            <img id="recImg1" src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80" alt="Torta de Limão">
+            <button class="edit-img-btn" onclick="changeImage('recImg1')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <h3 data-editable>Torta Merengada de Limão Siciliano</h3>
+            <p data-editable><strong>Ingredientes:</strong> 200g farinha, 100g manteiga gelada, 1 lata de leite condensado, suco de 3 limões sicilianos e 3 claras para o merengue suíço.<br><strong>Preparo:</strong> Asse a massa sablée por 15 min, recheie com o creme cítrico e finalize maçaricando o merengue.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img">
+            <img id="recImg2" src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80" alt="Empadão artesanal">
+            <button class="edit-img-btn" onclick="changeImage('recImg2')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <h3 data-editable>Empada Cremosa de Palmito & Ervas</h3>
+            <p data-editable><strong>Ingredientes:</strong> 300g farinha de trigo, 150g manteiga sem sal, 1 gema, 300g palmito pupunha picado, requeijão cremoso e salsinha.<br><strong>Preparo:</strong> Misture a massa podre sem sovar, forre as forminhas, adicione o recheio frio e asse a 180°C até dourar.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. IMAGENS (GALERIA) -->
+    <section id="imagens" class="page">
+      <div class="section-header">
+        <span class="tag">Vitrine Visual</span>
+        <h2 data-editable>Galeria de Imagens</h2>
+        <p data-editable>Um pouco das nossas criações doces e salgadas saindo do forno.</p>
+        <button class="btn-primary owner-only" style="margin-top:14px;" onclick="addGalleryCard()">+ Adicionar Foto na Galeria</button>
+      </div>
+
+      <div class="cards-grid" id="galeriaGrid">
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img" style="height:260px;">
+            <img id="galImg1" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80" alt="Cupcakes decorados">
+            <button class="edit-img-btn" onclick="changeImage('galImg1')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <h3 data-editable>Cupcakes de Baunilha & Frutas</h3>
+            <p data-editable>Cobertura leve de buttercream artesanal.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img" style="height:260px;">
+            <img id="galImg2" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Pães e folhados">
+            <button class="edit-img-btn" onclick="changeImage('galImg2')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <h3 data-editable>Mesa de Salgados & Folhados</h3>
+            <p data-editable>Variedade assada na hora para eventos.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img" style="height:260px;">
+            <img id="galImg3" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80" alt="Bolo festivo">
+            <button class="edit-img-btn" onclick="changeImage('galImg3')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <h3 data-editable>Bolo Festivo de Morangos</h3>
+            <p data-editable>Massa pão de ló fofinha com creme patissière.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. VENDAS -->
+    <section id="vendas" class="page">
+      <div class="section-header">
+        <span class="tag">Cardápio & Encomendas</span>
+        <h2 data-editable>Vendas</h2>
+        <p data-editable>Escolha seus favoritos e faça seu pedido diretamente pelo nosso WhatsApp.</p>
+        <button class="btn-primary owner-only" style="margin-top:14px;" onclick="addProductCard()">+ Adicionar Produto à Venda</button>
+      </div>
+
+      <div class="cards-grid" id="vendasGrid">
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img">
+            <img id="prodImg1" src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80" alt="Bolo Red Velvet">
+            <button class="edit-img-btn" onclick="changeImage('prodImg1')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 data-editable>Bolo Red Velvet Inteiro (1,5kg)</h3>
+              <p data-editable>Massa aveludada de cacau suave com recheio cremoso de cream cheese e baunilha.</p>
+            </div>
+            <div class="price-row">
+              <span class="price" data-editable>R$ 135,00</span>
+              <button class="btn-primary" onclick="orderItem(this)">Pedir Agora</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img">
+            <img id="prodImg2" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80" alt="Caixa de Salgados Assados">
+            <button class="edit-img-btn" onclick="changeImage('prodImg2')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 data-editable>Box 50 Salgados Finos Assados</h3>
+              <p data-editable>Mix artesanal de empadas, folhados de queijo brie com damasco e quiches.</p>
+            </div>
+            <div class="price-row">
+              <span class="price" data-editable>R$ 110,00</span>
+              <button class="btn-primary" onclick="orderItem(this)">Pedir Agora</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. ENDEREÇO -->
+    <section id="endereco" class="page">
+      <div class="section-header">
+        <span class="tag">Onde Estamos</span>
+        <h2 data-editable>Endereço & Contato</h2>
+      </div>
+
+      <div class="address-box">
+        <div>
+          <div class="info-item">
+            <strong>Endereço da Loja</strong>
+            <p data-editable>Rua das Acácias, 450 — Jardim Botânico, Curitiba - PR</p>
+          </div>
+          <div class="info-item">
+            <strong>Horário de Funcionamento</strong>
+            <p data-editable>Terça a Sábado: 09h00 às 19h00 | Domingo: 09h00 às 14h00</p>
+          </div>
+          <div class="info-item">
+            <strong>WhatsApp para Encomendas (somente números com DDD)</strong>
+            <p id="whatsappNumber" data-editable>5541999999999</p>
+          </div>
+          <div class="info-item">
+            <strong>E-mail & Instagram</strong>
+            <p data-editable>contato@atelierdocesal.com.br • @atelierdocesal</p>
+          </div>
+        </div>
+
+        <div style="border-radius:14px; overflow:hidden; min-height:280px; border:1px solid var(--borda);">
+          <iframe
+            title="Mapa de Localização"
+            width="100%"
+            height="100%"
+            style="border:0; min-height:280px;"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-49.28%2C-25.45%2C-49.23%2C-25.42&layer=mapnik">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA DE FERRAMENTAS DO PROPRIETÁRIO -->
+  <div class="owner-toolbar" id="ownerToolbar">
+    <span style="font-size:0.85rem; font-weight:700;">✏️ Modo Edição Ativo</span>
+    <button class="toolbar-btn secondary" onclick="openHelpModal()">❓ Como Editar</button>
+    <button class="toolbar-btn" onclick="saveChanges()">💾 Salvar</button>
+    <button class="toolbar-btn" onclick="exportHTML()">⬇️ Baixar HTML Atualizado</button>
+    <button class="toolbar-btn secondary" onclick="changePassword()">🔑 Senha</button>
+    <button class="toolbar-btn secondary" onclick="logoutOwner()">Sair</button>
+  </div>
+
+  <!-- MODAL DE SENHA DO PROPRIETÁRIO (SEM EXIBIR A SENHA) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <h3>Acesso Restrito</h3>
+      <p style="font-size:0.9rem; color:var(--cacau-suave);">Área exclusiva do proprietário. Insira sua senha de acesso:</p>
+      <input type="password" id="passwordInput" autocomplete="off" placeholder="••••••••" onkeydown="if(event.key==='Enter') confirmLogin()">
+      <div class="modal-actions">
+        <button class="nav-btn" onclick="closeModal('authModal')">Cancelar</button>
+        <button class="btn-primary" onclick="confirmLogin()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE INSTRUÇÕES DO PROPRIETÁRIO -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-box">
+      <h3>Guia Rápido de Edição</h3>
+      <ul class="help-list">
+        <li><strong>1. Editar Textos:</strong> Clique sobre qualquer título, descrição, preço ou endereço marcado com borda pontilhada e digite normalmente.</li>
+        <li><strong>2. Trocar Fotos e Logo:</strong> Clique nos botões <em>"📷 Trocar Foto"</em> ou <em>"Logo"</em> para enviar imagens do seu computador ou celular.</li>
+        <li><strong>3. Adicionar ou Remover Itens:</strong> Nas abas <em>Receitas</em>, <em>Imagens</em> e <em>Vendas</em>, use o botão <em>"+ Adicionar"</em> ou o <em>"×"</em> vermelho no canto do cartão.</li>
+        <li><strong>4. Guardar Definitivamente:</strong> Clique em <em>"⬇️ Baixar HTML Atualizado"</em> na barra inferior para salvar o arquivo <code>index.html</code> pronto com suas alterações.</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="closeModal('helpModal')">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT INVISÍVEL PARA UPLOAD DE IMAGENS -->
+  <input type="file" id="imageUploader" accept="image/*" style="display:none;">
+
+  <script>
+    const STORAGE_CONTENT_KEY = 'confeitaria_site_html_v1';
+    const STORAGE_HASH_KEY = 'confeitaria_owner_hash_v1';
+    const DEFAULT_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+    let currentEditingImgId = null;
+    let isLogoUpload = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedMain = localStorage.getItem(STORAGE_CONTENT_KEY);
+      const savedHeader = localStorage.getItem(STORAGE_CONTENT_KEY + '_header');
+      if (savedMain) document.querySelector('main').innerHTML = savedMain;
+      if (savedHeader) document.querySelector('.brand-area').innerHTML = savedHeader;
+    });
+
+    async function sha256(text) {
+      const msgBuffer = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getStoredHash() {
+      return localStorage.getItem(STORAGE_HASH_KEY) || document.body.dataset.auth || DEFAULT_HASH;
+    }
+
+    function toggleOwnerAuth() {
+      if (document.body.classList.contains('owner-mode')) {
+        logoutOwner();
+      } else {
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('authModal').classList.add('open');
+        setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.add('open');
+    }
+
+    async function confirmLogin() {
+      const typed = document.getElementById('passwordInput').value;
+      const typedHash = await sha256(typed);
+      if (typedHash === getStoredHash()) {
+        document.getElementById('passwordInput').value = '';
+        closeModal('authModal');
+        enableOwnerMode();
+      } else {
+        alert('Senha incorreta! Acesso permitido somente ao proprietário.');
+      }
+    }
+
+    function enableOwnerMode() {
+      document.body.classList.add('owner-mode');
+      const btn = document.getElementById('ownerToggleBtn');
+      btn.classList.add('logged');
+      btn.innerHTML = '🔓 Proprietário';
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.setAttribute('contenteditable', 'true');
+      });
+    }
+
+    function logoutOwner() {
+      saveChanges(true);
+      document.body.classList.remove('owner-mode');
+      const btn = document.getElementById('ownerToggleBtn');
+      btn.classList.remove('logged');
+      btn.innerHTML = '🔒 Proprietário';
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.removeAttribute('contenteditable');
+      });
+    }
+
+    async function changePassword() {
+      const nova = prompt('Digite a nova senha do proprietário (mínimo 4 caracteres):');
+      if (nova && nova.trim().length >= 4) {
+        const newHash = await sha256(nova.trim());
+        localStorage.setItem(STORAGE_HASH_KEY, newHash);
+        document.body.dataset.auth = newHash;
+        alert('Senha atualizada com sucesso!');
+      } else if (nova !== null) {
+        alert('A senha deve ter pelo menos 4 caracteres.');
+      }
+    }
+
+    function changeImage(imgId, isLogo = false) {
+      if (!document.body.classList.contains('owner-mode')) return;
+      currentEditingImgId = imgId;
+      isLogoUpload = isLogo;
+      document.getElementById('imageUploader').click();
+    }
+
+    document.getElementById('imageUploader').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file || !currentEditingImgId) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const imgEl = document.getElementById(currentEditingImgId);
+        if (imgEl) {
+          imgEl.src = event.target.result;
+          if (isLogoUpload) {
+            imgEl.style.display = 'block';
+            const ph = document.getElementById('logoPlaceholder');
+            if (ph) ph.style.display = 'none';
+          }
+          saveChanges(true);
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    function addRecipeCard() {
+      const id = 'recImg_' + Date.now();
+      const html = `
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img">
+            <img id="${id}" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Nova Receita">
+            <button class="edit-img-btn" onclick="changeImage('${id}')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <h3 data-editable contenteditable="true">Título da Nova Receita</h3>
+            <p data-editable contenteditable="true"><strong>Ingredientes:</strong> Clique aqui para escrever os ingredientes.<br><strong>Preparo:</strong> Clique aqui para descrever o modo de preparo.</p>
+          </div>
+        </article>`;
+      document.getElementById('receitasGrid').insertAdjacentHTML('beforeend', html);
+    }
+
+    function addGalleryCard() {
+      const id = 'galImg_' + Date.now();
+      const html = `
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img" style="height:260px;">
+            <img id="${id}" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80" alt="Nova Foto">
+            <button class="edit-img-btn" onclick="changeImage('${id}')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <h3 data-editable contenteditable="true">Nome do Doce ou Salgado</h3>
+            <p data-editable contenteditable="true">Descrição curta da imagem.</p>
+          </div>
+        </article>`;
+      document.getElementById('galeriaGrid').insertAdjacentHTML('beforeend', html);
+    }
+
+    function addProductCard() {
+      const id = 'prodImg_' + Date.now();
+      const html = `
+        <article class="card">
+          <button class="delete-card-btn owner-only" onclick="this.parentElement.remove()">×</button>
+          <div class="card-img">
+            <img id="${id}" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80" alt="Novo Produto">
+            <button class="edit-img-btn" onclick="changeImage('${id}')">📷 Trocar Foto</button>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 data-editable contenteditable="true">Novo Produto Artesanal</h3>
+              <p data-editable contenteditable="true">Clique aqui para editar a descrição e o peso/tamanho do produto.</p>
+            </div>
+            <div class="price-row">
+              <span class="price" data-editable contenteditable="true">R$ 00,00</span>
+              <button class="btn-primary" onclick="orderItem(this)">Pedir Agora</button>
+            </div>
+          </div>
+        </article>`;
+      document.getElementById('vendasGrid').insertAdjacentHTML('beforeend', html);
+    }
+
+    function saveChanges(silent = false) {
+      localStorage.setItem(STORAGE_CONTENT_KEY, document.querySelector('main').innerHTML);
+      localStorage.setItem(STORAGE_CONTENT_KEY + '_header', document.querySelector('.brand-area').innerHTML);
+      if (!silent) alert('Alterações salvas no navegador!');
+    }
+
+    function exportHTML() {
+      saveChanges(true);
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.remove('owner-mode');
+      clone.querySelector('body').dataset.auth = getStoredHash();
+      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      const btn = clone.querySelector('#ownerToggleBtn');
+      if (btn) { btn.classList.remove('logged'); btn.innerHTML = '🔒 Proprietário'; }
+      const fullHTML = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'index.html';
+      link.click();
+    }
+
+    function orderItem(button) {
+      const card = button.closest('.card-body');
+      const title = card.querySelector('h3').innerText;
+      const price = card.querySelector('.price').innerText;
+      const phone = (document.getElementById('whatsappNumber')?.innerText || '').replace(/\D/g, '');
+      const msg = encodeURIComponent(`Olá! Gostaria de encomendar: *${title}* (${price}).`);
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
